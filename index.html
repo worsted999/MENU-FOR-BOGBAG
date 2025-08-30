@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>วันนี้กินอะไรดี?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+    body {
+      background: #fafafa;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      flex-direction: column;
+      padding: 20px;
+    }
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      margin-bottom: 30px;
+      color: #111;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      padding: 30px;
+      text-align: center;
+      max-width: 400px;
+      width: 100%;
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+    }
+    .menu-img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      max-height: 220px;
+      object-fit: cover;
+    }
+    .menu-name {
+      font-size: 1.4rem;
+      font-weight: 500;
+      margin-bottom: 15px;
+    }
+    button {
+      background: #111;
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #444;
+    }
+    footer {
+      margin-top: 40px;
+      font-size: 0.85rem;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <h1>วันนี้กินอะไรดี? 🍽️</h1>
+  <div class="card">
+    <img id="menu-img" class="menu-img" src="https://source.unsplash.com/400x300/?food" alt="อาหาร">
+    <div id="menu-name" class="menu-name">กดปุ่มเพื่อสุ่มเมนู</div>
+    <button onclick="randomMenu()">สุ่มเมนูใหม่</button>
+  </div>
+  <footer>สร้างขึ้นเพื่อแก้ Pain Point: เลือกของกินไม่ออก</footer>
+
+  <script>
+    const menus = [
+      {name: "ข้าวกะเพราไก่ไข่ดาว", img: "https://source.unsplash.com/400x300/?thai-food"},
+      {name: "ส้มตำไก่ย่าง", img: "https://source.unsplash.com/400x300/?somtum"},
+      {name: "ราเมนหมูชาชู", img: "https://source.unsplash.com/400x300/?ramen"},
+      {name: "พิซซ่าหน้าแฮมชีส", img: "https://source.unsplash.com/400x300/?pizza"},
+      {name: "สปาเก็ตตี้ขี้เมาทะเล", img: "https://source.unsplash.com/400x300/?spaghetti"},
+      {name: "ชาบูหมาล่า", img: "https://source.unsplash.com/400x300/?hotpot"},
+      {name: "ซูชิรวม", img: "https://source.unsplash.com/400x300/?sushi"},
+      {name: "ข้าวมันไก่", img: "https://source.unsplash.com/400x300/?chicken-rice"},
+      {name: "ก๋วยเตี๋ยวเรือ", img: "https://source.unsplash.com/400x300/?noodle"},
+      {name: "เบอร์เกอร์เนื้อ + เฟรนช์ฟรายส์", img: "https://source.unsplash.com/400x300/?burger"},
+      {name: "สเต๊กหมูพริกไทยดำ", img: "https://source.unsplash.com/400x300/?steak"},
+      {name: "เกี๊ยวน้ำหมูเด้ง", img: "https://source.unsplash.com/400x300/?dumpling"},
+      {name: "แกงเขียวหวานไก่", img: "https://source.unsplash.com/400x300/?green-curry"}
+    ];
+
+    function randomMenu() {
+      const randomIndex = Math.floor(Math.random() * menus.length);
+      const menu = menus[randomIndex];
+      document.getElementById("menu-name").textContent = menu.name;
+      document.getElementById("menu-img").src = menu.img + "&" + new Date().getTime();
+    }
+  </script>
+</body>
+</html>
